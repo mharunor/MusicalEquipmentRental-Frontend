@@ -1,0 +1,8 @@
+<app-header />
+<main class="container py-4">
+    <app-dashboard *ngIf="store.state$ | async as state" [state]="state" />
+    <app-navigation />
+    <div role="alert" class="alert alert-danger" *ngIf="store.error$ | async as error">{{error}}</div>
+    <p *ngIf="store.busy$ | async" role="status">Loading…</p>
+    <router-outlet />
+</main>

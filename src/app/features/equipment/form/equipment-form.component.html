@@ -1,0 +1,21 @@
+<form class="card p-3 mb-4" #ef="ngForm" (ngSubmit)="save.emit(equipment)">
+    <h2 class="h5">{{equipmentId ? 'Edit' : 'Add'}} equipment</h2>
+    <div class="row g-3">
+        <label class="col-md">Name
+            <input class="form-control" name="name" [(ngModel)]="equipment.name" required
+                maxlength="120">
+        </label>
+        <label class="col-md">Category
+            <input class="form-control" name="category" [(ngModel)]="equipment.category"
+                maxlength="120">
+        </label>
+        <label class="col-md">Daily rate ($)
+            <input class="form-control" type="number" name="rate"
+                [(ngModel)]="equipment.dailyRate" required min="0.01" step="0.01">
+        </label>
+    </div>
+    <div class="mt-3">
+        <button class="btn btn-primary me-2" [disabled]="ef.invalid || busy">Save equipment</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel.emit()">Cancel</button>
+    </div>
+</form>

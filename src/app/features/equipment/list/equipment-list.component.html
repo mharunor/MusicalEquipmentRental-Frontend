@@ -1,0 +1,25 @@
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Daily rate</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let e of items">
+                <td>{{e.name}}</td>
+                <td>{{e.category}}</td>
+                <td>{{e.dailyRate | currency}}</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary me-2" (click)="edit.emit(e)">Edit</button>
+                    <button class="btn btn-sm btn-outline-danger" [disabled]="busy"
+                        (click)="remove.emit(e.id)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p *ngIf="!items.length">No equipment yet. Add your first item above.</p>

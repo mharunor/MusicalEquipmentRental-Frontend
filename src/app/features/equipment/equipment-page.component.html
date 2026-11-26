@@ -1,0 +1,6 @@
+<section *ngIf="store.state$ | async as state">
+    <app-equipment-form [equipment]="equipment" [equipmentId]="equipmentId" [busy]="(store.busy$ | async) ?? false"
+        (save)="saveEquipment($event)" (cancel)="resetEquipment()" />
+    <app-equipment-list [items]="state.equipment" [busy]="(store.busy$ | async) ?? false" (edit)="editEquipment($event)"
+        (remove)="remove($event)" />
+</section>

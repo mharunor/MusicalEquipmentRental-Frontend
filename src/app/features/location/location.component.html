@@ -1,0 +1,10 @@
+<section class="card p-3">
+    <h2 class="h5">US postal code lookup</h2>
+    <form #zf="ngForm" (ngSubmit)="lookup()">
+        <label>ZIP code
+            <input class="form-control" name="zip" [(ngModel)]="zip" (change)="onZipChange()" required pattern="[0-9]{5}">
+        </label>
+        <button class="btn btn-primary ms-2" [disabled]="zf.invalid">Look up</button>
+    </form>
+    <p class="mt-3" role="status">{{location}}</p>
+</section>

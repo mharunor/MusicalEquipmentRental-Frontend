@@ -1,0 +1,31 @@
+<form class="card p-3 mb-4" #bf="ngForm" (ngSubmit)="save.emit(booking)">
+    <h2 class="h5">{{bookingId ? 'Edit' : 'Add'}} booking</h2>
+    <div class="row g-3">
+        <label class="col-md">Equipment
+            <select class="form-select" name="equipment" [(ngModel)]="booking.equipmentId"
+                required>
+                <option [ngValue]="null">Select equipment</option>
+                <option *ngFor="let e of items" [ngValue]="e.id">{{e.name}}</option>
+            </select>
+        </label>
+        <label class="col-md">Customer
+            <input class="form-control" name="customer" [(ngModel)]="booking.customer"
+                required maxlength="120">
+        </label>
+        <label class="col-md">Start date
+            <input class="form-control" type="date" name="start"
+                [(ngModel)]="booking.startDate" required>
+        </label>
+        <label class="col-md">End date
+            <input class="form-control" type="date" name="end" [(ngModel)]="booking.endDate"
+                required [min]="booking.startDate">
+        </label>
+    </div>
+    <p class="mt-3">Estimated cost: <strong>{{estimate(items) | currency}}</strong>
+    </p>
+    <div>
+        <button class="btn btn-primary me-2"
+            [disabled]="bf.invalid || booking.endDate &lt; booking.startDate || busy">Save booking</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="cancel.emit()">Cancel</button>
+    </div>
+</form>
